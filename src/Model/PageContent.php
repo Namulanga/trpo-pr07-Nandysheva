@@ -1,6 +1,11 @@
 <?php
 declare(strict_types=1);
 
+namespace App\Model;
+
+use JsonException;
+use RuntimeException;
+
 final class PageContent
 {
     private string $storeName;

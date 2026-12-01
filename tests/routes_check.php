@@ -1,8 +1,6 @@
 <?php
 declare(strict_types=1);
 
-// Запуск: php tests/routes_check.php
-// Сервер должен быть запущен: php -S localhost:8000 -t public
 $baseUrl = $argv[1] ?? 'http://localhost:8000';
 $lines = file(__DIR__ . '/../data/routes.csv', FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
 $lines[0] = ltrim($lines[0], "\xEF\xBB\xBF");

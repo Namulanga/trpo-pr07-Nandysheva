@@ -1,14 +1,16 @@
 <?php
 declare(strict_types=1);
 
+use App\Controller\CatalogController;
+use App\Controller\ErrorController;
+use App\Controller\HomeController;
+use App\Core\RouteLoader;
+use App\Core\Router;
+use App\Core\View;
+use App\Model\PageContent;
+
+require_once __DIR__ . '/../src/autoload.php';
 require_once __DIR__ . '/../src/Core/helpers.php';
-require_once __DIR__ . '/../src/Core/View.php';
-require_once __DIR__ . '/../src/Core/Router.php';
-require_once __DIR__ . '/../src/Core/RouteLoader.php';
-require_once __DIR__ . '/../src/Model/PageContent.php';
-require_once __DIR__ . '/../src/Controller/HomeController.php';
-require_once __DIR__ . '/../src/Controller/CatalogController.php';
-require_once __DIR__ . '/../src/Controller/ErrorController.php';
 
 $rootDir = dirname(__DIR__);
 

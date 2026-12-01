@@ -1,8 +1,7 @@
-
 <?php
 $storeName = $storeName ?? 'Мой магазин';
 $tagline = $tagline ?? '';
-$logoUrl = $logoUrl ?? '/images/logo.png';
+$logoUrl = $logoUrl ?? '/assets/shop-logo.svg';
 $benefits = $benefits ?? [];
 ?>
 

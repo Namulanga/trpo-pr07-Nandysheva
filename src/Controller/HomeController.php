@@ -1,5 +1,8 @@
 <?php
 declare(strict_types=1);
+namespace App\Controller;
+use App\Core\View;
+use App\Model\PageContent;
 
 final class HomeController
 {
