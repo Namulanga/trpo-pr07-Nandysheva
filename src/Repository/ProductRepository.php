@@ -1,0 +1,87 @@
+<?php
+declare(strict_types=1);
+
+namespace App\Repository;
+
+use App\Core\JsonFile;
+use App\Model\Product;
+use InvalidArgumentException;
+
+final class ProductRepository
+{
+    /** @var array<int, Product>|null */
+    private ?array $items = null;
+
+    /** @var string[] */
+    private array $skipped = [];
+
+    public function __construct(private string $file)
+    {
+    }
+
+    /**
+     * @return Product[]
+     */
+    public function all(): array
+    {
+        return array_values($this->load());
+    }
+
+    public function find(int $id): ?Product
+    {
+        return $this->load()[$id] ?? null;
+    }
+
+    /**
+     * Сообщения о строках, которые не удалось превратить в товар.
+     *
+     * @return string[]
+     */
+    public function skipped(): array
+    {
+        $this->load();
+
+        return $this->skipped;
+    }
+
+    /**
+     * @return array<int, Product>
+     */
+    private function load(): array
+    {
+        if ($this->items !== null) {
+            return $this->items;
+        }
+
+        $this->items = [];
+
+        foreach (JsonFile::read($this->file) as $index => $row) {
+            $position = (int) $index + 1;
+
+            if (!is_array($row)
+                || !isset($row['id'], $row['name'], $row['price'], $row['category_id'])
+                || !is_numeric($row['price'])
+            ) {
+                $this->skipped[] = 'Строка №' . $position . ' пропущена: не хватает обязательных полей';
+                continue;
+            }
+
+            try {
+                $product = new Product(
+                    (int) $row['id'],
+                    (string) $row['name'],
+                    (float) $row['price'],
+                    (int) $row['category_id'],
+                    (int) ($row['stock'] ?? 0)
+                );
+            } catch (InvalidArgumentException $e) {
+                $this->skipped[] = 'Строка №' . $position . ' пропущена: ' . $e->getMessage();
+                continue;
+            }
+
+            $this->items[$product->id] = $product;
+        }
+
+        return $this->items;
+    }
+}
