@@ -1,32 +1,33 @@
 [
   {
     "id": 1,
-    "name": "Продукт 1",
-    "price": 570,
-    "category_id": 2,
-    "stock": 3
+    "name": "Книга",
+    "price": 900,
+    "category_id": 1,
+    "stock": 10
   },
   {
     "id": 2,
-    "name": "Продукт 2",
-    "price": 690,
-    "category_id": 3,
-    "stock": 6
+    "name": "Курс",
+    "price": 2500,
+    "category_id": 2,
+    "stock": 10
   },
   {
     "id": 3,
-    "name": "Продукт 3",
-    "price": 810,
+    "name": "Мышь",
+    "price": 1800,
     "category_id": 4,
-    "stock": 9
+    "stock": 10
   },
   {
     "id": 4,
-    "name": "Продукт 4",
-    "price": 930,
-    "category_id": 1,
-    "stock": 1
+    "name": "Клавиатура",
+    "price": 4300,
+    "category_id": 4,
+    "stock": 10
   },
+
   {
     "id": 5,
     "name": "Продукт 5",
