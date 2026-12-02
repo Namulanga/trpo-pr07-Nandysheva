@@ -5,6 +5,7 @@ namespace App\Repository;
 
 use App\Core\JsonFile;
 use App\Model\Category;
+use App\Model\Product;
 use InvalidArgumentException;
 
 final class CategoryRepository
