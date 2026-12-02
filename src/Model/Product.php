@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 namespace App\Model;
+use App\Core\Money; 
 
 use InvalidArgumentException;
 
@@ -42,8 +43,7 @@ final class Product
 
     public function formattedPrice(): string
     {
-        $decimals = fmod($this->price, 1.0) === 0.0 ? 0 : 2;
-
-        return number_format($this->price, $decimals, ',', ' ') . ' ₽';
+        return Money::format($this->price);
     }
+
 }
