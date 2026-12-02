@@ -29,19 +29,26 @@ final class ProductRepository
     /**
      * @return Product[]
      */
-    public function search(?int $categoryId = null): array
+    public function search(?int $categoryId = null, string $sort = 'name'): array
     {
         $items = $this->all();
 
-        if ($categoryId === null) {
-            return $items;
+        if ($categoryId !== null) {
+            $items = array_values(array_filter(
+                $items,
+                fn(Product $product): bool => $product->categoryId === $categoryId
+            ));
         }
 
-        return array_values(array_filter(
-            $items,
-            fn(Product $product): bool => $product->categoryId === $categoryId
-        ));
+        usort($items, match ($sort) {
+            'price' => fn(Product $a, Product $b): int => $a->price <=> $b->price,
+            'price_desc' => fn(Product $a, Product $b): int => $b->price <=> $a->price,
+            default => fn(Product $a, Product $b): int => strnatcasecmp($a->name, $b->name),
+        });
+
+        return $items;
     }
+
 
     public function find(int $id): ?Product
     {

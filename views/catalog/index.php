@@ -4,6 +4,13 @@ $rows = $rows ?? [];
 $categories = $categories ?? [];
 $selectedCategory = $selectedCategory ?? null;
 $notice = $notice ?? null;
+
+$sorts = $sorts ?? [
+    'name' => 'По названию',
+    'price' => 'По цене',
+];
+
+$sort = $sort ?? 'name';
 ?>
 <h1>Каталог</h1>
 
@@ -22,6 +29,15 @@ $notice = $notice ?? null;
             <?php endforeach; ?>
         </select>
     </label>
+    <label>
+        Сортировка
+        <select name="sort">
+            <?php foreach ($sorts as $value => $label): ?>
+                <option value="<?= e($value) ?>"<?= $sort === $value ? ' selected' : '' ?>><?= e($label) ?></option>
+            <?php endforeach; ?>
+        </select>
+    </label>
+
     <button class="button" type="submit">Применить</button>
     <a href="/catalog">Сбросить</a>
 </form>

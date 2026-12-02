@@ -10,6 +10,12 @@ use App\Repository\ProductRepository;
 
 final class CatalogController
 {
+    private const SORTS = [
+        'name' => 'По названию',
+        'price' => 'Сначала дешёвые',
+        'price_desc' => 'Сначала дорогие',
+    ];
+
     public function __construct(
         private View $view,
         private ProductRepository $products,
@@ -20,8 +26,9 @@ final class CatalogController
     public function index(): void
     {
         $categoryId = $this->categoryFromQuery();
+        $sort = $this->sortFromQuery();
         $categoryExists = $categoryId === null || $this->categories->find($categoryId) !== null;
-        $products = $categoryExists ? $this->products->search($categoryId) : [];
+        $products = $categoryExists ? $this->products->search($categoryId, $sort) : [];
 
         $this->view->render('catalog/index', [
             'title' => 'Каталог',
@@ -29,9 +36,12 @@ final class CatalogController
             'warnings' => $this->products->skipped(),
             'categories' => $this->categories->all(),
             'selectedCategory' => $categoryId,
+            'sort' => $sort,
+            'sorts' => self::SORTS,
             'notice' => $categoryExists ? null : 'Такой категории нет, поэтому список пуст.',
         ]);
     }
+
     private function categoryFromQuery(): ?int
     {
         $raw = $_GET['category'] ?? '';
@@ -85,4 +95,11 @@ final class CatalogController
             $products
         );
     }
+    private function sortFromQuery(): string
+    {
+        $sort = $_GET['sort'] ?? 'name';
+
+        return is_string($sort) && isset(self::SORTS[$sort]) ? $sort : 'name';
+    }
+
 }
