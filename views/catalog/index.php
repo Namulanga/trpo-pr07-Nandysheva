@@ -1,0 +1,33 @@
+<?php
+$warnings = $warnings ?? [];
+$rows = $rows ?? [];
+?>
+
+<h1>Каталог</h1>
+
+<?php foreach ($warnings as $warning): ?>
+    <p class="notice notice-warning"><?= e($warning) ?></p>
+<?php endforeach; ?>
+
+<p class="muted">Найдено товаров: <?= count($rows) ?></p>
+
+<?php if ($rows === []): ?>
+    <p class="empty">По выбранным условиям товаров нет.</p>
+<?php else: ?>
+    <div class="product-grid">
+        <?php foreach ($rows as $row): ?>
+            <?php $product = $row['product']; ?>
+            <article class="product-card">
+                <h2 class="product-title"><?= e($product->name) ?></h2>
+                <p class="muted"><?= e($row['categoryName']) ?></p>
+                <p class="product-price"><?= e($product->formattedPrice()) ?></p>
+                <?php if ($product->isAvailable()): ?>
+                    <span class="badge badge-ok">В наличии: <?= $product->stock ?></span>
+                <?php else: ?>
+                    <span class="badge badge-off">Нет в наличии</span>
+                <?php endif; ?>
+            </article>
+        <?php endforeach; ?>
+    </div>
+<?php endif; ?>
+

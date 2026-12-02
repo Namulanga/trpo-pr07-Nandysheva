@@ -8,6 +8,8 @@ use App\Core\RouteLoader;
 use App\Core\Router;
 use App\Core\View;
 use App\Model\PageContent;
+use App\Repository\CategoryRepository;
+use App\Repository\ProductRepository;
 
 require_once __DIR__ . '/../src/autoload.php';
 require_once __DIR__ . '/../src/Core/helpers.php';
@@ -19,7 +21,19 @@ try {
     $view = new View($rootDir . '/views', ['storeName' => $pages->storeName()]);
 
     $home = new HomeController($view, $pages);
-    $catalog = new CatalogController($view);
+    $products = new ProductRepository(
+        $rootDir . '/data/products.json'
+    );
+
+    $categories = new CategoryRepository(
+        $rootDir . '/data/categories.json'
+    );
+
+    $catalog = new CatalogController(
+        $view,
+        $products,
+        $categories
+    );
     $errors = new ErrorController($view);
 
     $routes = (new RouteLoader($rootDir . '/data/routes.csv'))->load([
