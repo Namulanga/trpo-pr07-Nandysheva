@@ -2,6 +2,7 @@
 $storeName = $storeName ?? 'Мой магазин';
 $title = $title ?? '';
 $content = $content ?? '';
+/** @var int $cartCount */
 ?>
 <!DOCTYPE html>
 <html lang="ru">
@@ -19,11 +20,15 @@ $content = $content ?? '';
             <a href="/">Главная</a>
             <a href="/catalog">Каталог</a>
             <a href="/about">О магазине</a>
+            <a href="/cart">Корзина<?php if (($cartCount ?? 0) > 0): ?> <span class="cart-count"><?= (int) $cartCount ?></span><?php endif; ?></a>
         </nav>
     </div>
 </header>
 
 <main class="container">
+    <?php foreach ($flash ?? [] as $message): ?>
+    <p class="notice notice-<?= e($message['type']) ?>"><?= e($message['message']) ?></p>
+    <?php endforeach; ?>
     <?= $content ?>
 </main>
 

@@ -39,6 +39,7 @@ final class CatalogController
             'sort' => $sort,
             'sorts' => self::SORTS,
             'notice' => $categoryExists ? null : 'Такой категории нет, поэтому список пуст.',
+            'returnTo' => $_SERVER['REQUEST_URI'] ?? '/catalog',
         ]);
     }
 
@@ -73,6 +74,7 @@ final class CatalogController
             'title' => $product->name,
             'product' => $product,
             'categoryName' => $category?->name ?? 'Без категории',
+            'returnTo' => $_SERVER['REQUEST_URI'] ?? '/catalog',
         ]);
     }
 

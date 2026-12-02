@@ -62,7 +62,9 @@ $sort = $sort ?? 'name';
                 <p class="product-price"><?= e($product->formattedPrice()) ?></p>
                 <?php if ($product->isAvailable()): ?>
                     <span class="badge badge-ok">В наличии: <?= $product->stock ?></span>
+                    <?php require __DIR__ . '/../cart/add-form.php'; ?>
                 <?php else: ?>
+                
                     <span class="badge badge-off">Нет в наличии</span>
                 <?php endif; ?>
             </article>

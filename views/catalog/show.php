@@ -27,5 +27,8 @@
         <?php endif; ?>
     </dd>
 </dl>
+<?php if ($product->isAvailable()): ?>
+    <?php require __DIR__ . '/../cart/add-form.php'; ?>
+<?php endif; ?>
 
 <a class="button" href="/catalog">Назад в каталог</a>

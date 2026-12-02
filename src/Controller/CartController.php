@@ -79,10 +79,6 @@ final class CartController
         $this->redirect('/cart');
     }
 
-    /**
-     * Целое число из POST или 0, если поле пустое либо не число.
-     * Допустимость значения решает CartService.
-     */
     private function intFromPost(string $field): int
     {
         $value = filter_var($_POST[$field] ?? null, FILTER_VALIDATE_INT);
@@ -90,9 +86,6 @@ final class CartController
         return $value === false ? 0 : $value;
     }
 
-    /**
-     * Куда вернуть пользователя: только внутренний адрес сайта.
-     */
     private function returnTo(string $default): string
     {
         $url = $_POST['return_to'] ?? '';
