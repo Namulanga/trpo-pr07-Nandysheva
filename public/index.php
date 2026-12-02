@@ -11,8 +11,7 @@ use App\Model\PageContent;
 use App\Repository\CategoryRepository;
 use App\Repository\ProductRepository;
 
-require_once __DIR__ . '/../src/autoload.php';
-require_once __DIR__ . '/../src/Core/helpers.php';
+require_once __DIR__ . '/../src/bootstrap.php';
 
 $rootDir = dirname(__DIR__);
 
