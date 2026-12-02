@@ -9,10 +9,12 @@ array_shift($lines);
 $cases = [];
 foreach ($lines as $line) {
     [$method, $path, $controller] = array_map('trim', str_getcsv($line, ';', '"', ''));
-    $cases[] = [$method, $path, $controller === 'ErrorController' ? 404 : 200];
+    $requestPath = $path === '/product' ? '/product?id=1' : $path;
+    $cases[] = [$method, $requestPath, $controller === 'ErrorController' ? 404 : 200];
 }
 $cases[] = ['GET', '/no-such-page', 404];
-
+$cases[] = ['GET', '/product?id=999', 404];
+$cases[] = ['GET', '/product', 404];
 $failed = 0;
 
 foreach ($cases as [$method, $path, $expected]) {

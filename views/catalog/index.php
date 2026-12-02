@@ -18,7 +18,9 @@ $rows = $rows ?? [];
         <?php foreach ($rows as $row): ?>
             <?php $product = $row['product']; ?>
             <article class="product-card">
-                <h2 class="product-title"><?= e($product->name) ?></h2>
+                <h2 class="product-title">
+                    <a href="/product?id=<?= $product->id ?>"><?= e($product->name) ?></a>
+                </h2>
                 <p class="muted"><?= e($row['categoryName']) ?></p>
                 <p class="product-price"><?= e($product->formattedPrice()) ?></p>
                 <?php if ($product->isAvailable()): ?>

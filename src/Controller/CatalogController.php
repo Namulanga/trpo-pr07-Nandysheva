@@ -25,6 +25,26 @@ final class CatalogController
             'warnings' => $this->products->skipped(),
         ]);
     }
+    public function show(): void
+    {
+        $id = filter_var($_GET['id'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+        $product = $id === false ? null : $this->products->find($id);
+
+        if ($product === null) {
+            http_response_code(404);
+            $this->view->render('catalog/not-found', ['title' => 'Товар не найден']);
+
+            return;
+        }
+
+        $category = $this->categories->find($product->categoryId);
+
+        $this->view->render('catalog/show', [
+            'title' => $product->name,
+            'product' => $product,
+            'categoryName' => $category?->name ?? 'Без категории',
+        ]);
+    }
 
     /**
      * @param Product[] $products
