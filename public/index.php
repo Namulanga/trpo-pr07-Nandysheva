@@ -1,15 +1,18 @@
 <?php
 declare(strict_types=1);
 
+use App\Controller\CartController;
 use App\Controller\CatalogController;
 use App\Controller\ErrorController;
 use App\Controller\HomeController;
+use App\Core\Flash;
 use App\Core\RouteLoader;
 use App\Core\Router;
 use App\Core\View;
 use App\Model\PageContent;
 use App\Repository\CategoryRepository;
 use App\Repository\ProductRepository;
+use App\Service\CartService;
 
 require_once __DIR__ . '/../src/bootstrap.php';
 
@@ -17,27 +20,26 @@ $rootDir = dirname(__DIR__);
 
 try {
     $pages = new PageContent($rootDir . '/data/pages.json');
-    $view = new View($rootDir . '/views', ['storeName' => $pages->storeName()]);
+    $products = new ProductRepository($rootDir . '/data/products.json');
+    $categories = new CategoryRepository($rootDir . '/data/categories.json');
+    $cart = new CartService($products);
+    $flash = new Flash();
+
+    $view = new View($rootDir . '/views', [
+        'storeName' => $pages->storeName(),
+        'cartCount' => $cart->count(),
+        'flash' => $flash->pull(),
+    ]);
 
     $home = new HomeController($view, $pages);
-    $products = new ProductRepository(
-        $rootDir . '/data/products.json'
-    );
-
-    $categories = new CategoryRepository(
-        $rootDir . '/data/categories.json'
-    );
-
-    $catalog = new CatalogController(
-        $view,
-        $products,
-        $categories
-    );
+    $catalog = new CatalogController($view, $products, $categories);
+    $cartController = new CartController($view, $cart, $flash);
     $errors = new ErrorController($view);
 
     $routes = (new RouteLoader($rootDir . '/data/routes.csv'))->load([
         'HomeController' => $home,
         'CatalogController' => $catalog,
+        'CartController' => $cartController,
         'ErrorController' => $errors,
     ]);
 
