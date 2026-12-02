@@ -19,12 +19,32 @@ final class CatalogController
 
     public function index(): void
     {
+        $categoryId = $this->categoryFromQuery();
+        $categoryExists = $categoryId === null || $this->categories->find($categoryId) !== null;
+        $products = $categoryExists ? $this->products->search($categoryId) : [];
+
         $this->view->render('catalog/index', [
             'title' => 'Каталог',
-            'rows' => $this->rows($this->products->all()),
+            'rows' => $this->rows($products),
             'warnings' => $this->products->skipped(),
+            'categories' => $this->categories->all(),
+            'selectedCategory' => $categoryId,
+            'notice' => $categoryExists ? null : 'Такой категории нет, поэтому список пуст.',
         ]);
     }
+    private function categoryFromQuery(): ?int
+    {
+        $raw = $_GET['category'] ?? '';
+
+        if ($raw === '') {
+            return null;
+        }
+
+        $id = filter_var($raw, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+
+        return $id === false ? 0 : $id;
+    }
+
     public function show(): void
     {
         $id = filter_var($_GET['id'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);

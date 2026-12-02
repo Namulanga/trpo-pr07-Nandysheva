@@ -26,6 +26,22 @@ final class ProductRepository
     {
         return array_values($this->load());
     }
+    /**
+     * @return Product[]
+     */
+    public function search(?int $categoryId = null): array
+    {
+        $items = $this->all();
+
+        if ($categoryId === null) {
+            return $items;
+        }
+
+        return array_values(array_filter(
+            $items,
+            fn(Product $product): bool => $product->categoryId === $categoryId
+        ));
+    }
 
     public function find(int $id): ?Product
     {

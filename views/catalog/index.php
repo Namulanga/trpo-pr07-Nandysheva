@@ -1,13 +1,34 @@
 <?php
 $warnings = $warnings ?? [];
 $rows = $rows ?? [];
+$categories = $categories ?? [];
+$selectedCategory = $selectedCategory ?? null;
+$notice = $notice ?? null;
 ?>
-
 <h1>Каталог</h1>
 
 <?php foreach ($warnings as $warning): ?>
     <p class="notice notice-warning"><?= e($warning) ?></p>
 <?php endforeach; ?>
+<form class="filter" method="get" action="/catalog">
+    <label>
+        Категория
+        <select name="category">
+            <option value="">Все категории</option>
+            <?php foreach ($categories as $category): ?>
+                <option value="<?= $category->id ?>"<?= $selectedCategory === $category->id ? ' selected' : '' ?>>
+                    <?= e($category->name) ?>
+                </option>
+            <?php endforeach; ?>
+        </select>
+    </label>
+    <button class="button" type="submit">Применить</button>
+    <a href="/catalog">Сбросить</a>
+</form>
+
+<?php if ($notice !== null): ?>
+    <p class="notice"><?= e($notice) ?></p>
+<?php endif; ?>
 
 <p class="muted">Найдено товаров: <?= count($rows) ?></p>
 
